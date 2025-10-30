@@ -1,0 +1,44 @@
+ 2.1 Quantas indicações existem para cada categoria? Agrupe por categoria e ordene da mais frequente para a menos frequente.
+R: As 5 categorias com mais indicações são:  
+- BEST PICTURE: 1.096 indicações  
+- ACTOR: 1.034 indicações  
+- ACTRESS: 1.031 indicações  
+- DIRECTING: 1.030 indicações  
+- WRITING (ORIGINAL SCREENPLAY): 1.027 indicações  
+Q: db.oscar.aggregate([
+  { $group: { _id: "$category", total: { $sum: 1 } } },
+  { $sort: { total: -1 } }
+])
+
+2.2 Qual categoria teve mais indicações ao longo da história do Oscar?
+R: BEST PICTURE, com 1.096 indicações
+Q: db.oscar.aggregate([
+  { $group: { _id: "$category", total: { $sum: 1 } } },
+  { $sort: { total: -1 } },
+  { $limit: 1 }
+])
+
+2.3 Qual categoria teve menos indicações ao longo da história?
+R: TECHNICAL ACHIEVEMENT, com 1 indicação
+Q: db.oscar.aggregate([
+  { $group: { _id: "$category", total: { $sum: 1 } } },
+  { $sort: { total: 1 } },
+  { $limit: 1 }
+])
+
+2.4 A partir de que ano a categoria "ACTRESS" deixou de existir?
+R: A última cerimônia com a categoria ACTRESS foi em 2012
+Q: db.oscar.find({ category: "ACTRESS" }).sort({ year_ceremony: -1 }).limit(1)
+
+2.5 Quais categorias existiam na primeira cerimônia (1928) e não existem mais hoje?
+R: ENGINEERING EFFECTS, TITLE WRITING, UNIQUE AND ARTISTIC PICTURE
+Q: const categorias1928 = db.oscar.distinct("category", { year_ceremony: 1928 })
+const categoriasAtuais = db.oscar.distinct("category", { year_ceremony: { $gte: 2000 } })
+const categoriasExtintas = categorias1928.filter(cat => !categoriasAtuais.includes(cat))
+categoriasExtintas
+
+2.6 Liste todas as categorias que contêm a palavra "DIRECTING" no nome.
+R: DIRECTING, DIRECTING (COMEDY PICTURE), DIRECTING (DRAMATIC PICTURE)
+Q: db.oscar.find({ category: /DIRECTING/ }).distinct("category")
+
+
