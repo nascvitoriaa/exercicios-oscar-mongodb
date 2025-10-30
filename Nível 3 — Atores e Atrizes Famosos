@@ -1,0 +1,53 @@
+3.1 Quantas vezes Natalie Portman foi indicada ao Oscar?
+R: 3 indicações  
+Q: `db.oscar.find({ nominee: "Natalie Portman" }).count()`
+
+3.2 Quantos Oscars Natalie Portman ganhou?
+R: 1 vitória  
+Q: `db.oscar.find({ nominee: "Natalie Portman", winner: true }).count()`
+
+3.3 Em quais anos e por quais filmes Natalie Portman foi indicada?
+R:  
+- 2005 — "Closer"  
+- 2011 — "Black Swan"  
+- 2017 — "Jackie"  
+Q: db.oscar.find({ nominee: "Natalie Portman" }, { year_ceremony: 1, film: 1, _id: 0 })
+
+3.4 Liste todas as indicações de Natalie Portman mostrando: ano, categoria, filme e se venceu.
+R: 2005 — ACTRESS IN A SUPPORTING ROLE — "Closer" — Não venceu
+2011 — ACTRESS IN A LEADING ROLE — "Black Swan" — Venceu
+2017 — ACTRESS IN A LEADING ROLE — "Jackie" — Não venceu
+Q: db.oscar.find({ nominee: "Natalie Portman" }, { year_ceremony: 1, category: 1, film: 1, winner: 1, _id: 0 })
+
+3.5 Quantas vezes Viola Davis foi indicada ao Oscar?
+R: 4 indicações 
+Q: db.oscar.find({ nominee: "Viola Davis" }).count()
+
+3.6 Quantos Oscars Viola Davis ganhou?
+R: 1 vitória 
+Q: db.oscar.find({ nominee: "Viola Davis", winner: true }).count()
+
+3.7 Por quais filmes Viola Davis foi indicada?
+R: "Doubt", "The Help", "Fences" e "Ma Rainey's Black Bottom" 
+Q:db.oscar.find({ nominee: "Viola Davis" }, { film: 1, _id: 0 })
+
+3.8 Amy Adams já ganhou algum Oscar?
+R: Não, Amy Adams nunca ganhou um Oscar 
+Q: db.oscar.find({ nominee: "Amy Adams", winner: true }).count(
+
+3.9 Quantas vezes Amy Adams foi indicada sem ganhar?
+R: 6 indicações sem vitória 
+Q: db.oscar.find({ nominee: "Amy Adams", winner: false }).count()
+
+3.10 Denzel Washington já ganhou algum Oscar?
+R: Sim, Denzel Washington ganhou 2 Oscars 
+Q: db.oscar.find({ nominee: "Denzel Washington", winner: true }).count()
+
+3.11 Quantas vezes Denzel Washington foi indicado ao Oscar?
+R: 9 indicações 
+Q: db.oscar.find({ nominee: "Denzel Washington" }).count()
+
+3.12 Liste todos os Oscars que Denzel Washington ganhou (ano, categoria, filme).
+R: 1990 — ACTOR IN A SUPPORTING ROLE — "Glory"
+2002 — ACTOR IN A LEADING ROLE — "Training Day"
+Q: db.oscar.find({ nominee: "Denzel Washington", winner: true }, { year_ceremony: 1, category: 1, film: 1, _id: 0 })
